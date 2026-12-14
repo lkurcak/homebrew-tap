@@ -1,8 +1,8 @@
 class TLang < Formula
   desc "Small no-GC language built one type-theory concept at a time"
   homepage "https://github.com/lkurcak/t-lang"
-  url "https://github.com/lkurcak/t-lang/archive/refs/tags/v0.139.4.tar.gz"
-  sha256 "e7608a98c5d7bc40be4453a2e5a0e5aa3cffb5d9dc5915a7fbaeaf494a72bcbf"
+  url "https://github.com/lkurcak/t-lang/archive/refs/tags/v0.140.0.tar.gz"
+  sha256 "252f3cdf8734c6b27ee9bc2126f56417476b437dd1255fcf33af1b4216b3ff16"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/lkurcak/t-lang.git", branch: "main"
 

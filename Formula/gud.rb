@@ -1,8 +1,8 @@
 class Gud < Formula
   desc "Interactive git helper"
   homepage "https://github.com/lkurcak/gud"
-  url "https://github.com/lkurcak/gud/archive/refs/tags/v0.1.9.tar.gz"
-  sha256 "5c73bf3d5ea2cbc3c3b57af2f4a36967f888f79bd2d66fcbb960cada246dd8d3"
+  url "https://github.com/lkurcak/gud/archive/refs/tags/v0.1.10.tar.gz"
+  sha256 "f695606c51090da26c8aa73316bfdfff8bc593943aa06a3a6404beb8bf46bb1e"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/lkurcak/gud.git", branch: "main"
 

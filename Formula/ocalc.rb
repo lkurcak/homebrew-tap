@@ -8,6 +8,12 @@ class Ocalc < Formula
     strategy :github_latest
   end
 
+  bottle do
+    root_url "https://github.com/lkurcak/homebrew-tap/releases/download/ocalc-0.1.2"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "369f91f7a2302b4e14f7c7e0d114b7d91aca98dbd9cc54d80f20bbfa14f4cf9b"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "59bd5f85d43ee70897c1c43eac6f9271cb9015ae9831741c4ece4237e49c0550"
+  end
+
   on_macos do
     on_arm do
       url "https://github.com/lkurcak/ocalc/releases/download/v0.1.2/ocalc-v0.1.2-aarch64-apple-darwin.tar.gz"

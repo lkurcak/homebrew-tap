@@ -1,0 +1,42 @@
+name: Retry without a runner
+
+# GitHub drops a job that no runner takes within 15 minutes, and macOS's are its
+# scarcest: on 25 Dec 2026 four of eight runs of the test-bot ended there, with
+# nothing wrong, and their bottles waited for someone to notice. This runs those
+# jobs again until a runner takes them. A job that ran and failed is left alone.
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  retry:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      pull-requests: read
+    steps:
+      - name: Rerun the jobs no runner took
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # This repo's own branches only: a fork's pull request is anyone's code.
+          heads=$(gh pr list --json headRefOid,isCrossRepository \
+            --jq '.[] | select(.isCrossRepository | not) | .headRefOid')
+          for head in $heads; do
+            run=$(gh run list --workflow tests.yml --event pull_request --commit "$head" --limit 1 \
+              --json databaseId,conclusion --jq '.[] | select(.conclusion == "failure") | .databaseId')
+            [ -n "$run" ] || continue
+            ran=$(gh api "repos/$GH_REPO/actions/runs/$run/jobs" \
+              --jq '[.jobs[] | select(.conclusion != "success" and (.steps | length) > 0)] | length')
+            if [ "$ran" -gt 0 ]; then
+              echo "Run $run: a job ran and failed, so it's left alone"
+            else
+              echo "Run $run: no runner took its job, so it runs again"
+              gh run rerun "$run" --failed
+            fi
+          done

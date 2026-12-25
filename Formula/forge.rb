@@ -12,9 +12,9 @@ class Forge < Formula
   end
 
   bottle do
-    root_url "https://github.com/lkurcak/homebrew-tap/releases/download/forge-0.18.0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "7b54bf5a934cd94f49a42a49f9b8ca5dc6617815c05d28011a197a3bba997316"
-    sha256 cellar: :any,                 x86_64_linux: "d3beeb779c191128b56df321a9a2d679834fb419af0f00052d6b3d9e34c47ab0"
+    root_url "https://github.com/lkurcak/homebrew-tap/releases/download/forge-0.20.0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "67ec79f63ba581ac2c016686a9b5d22e1c95e46d5df9f0b078e816a5e0b6744c"
+    sha256 cellar: :any,                 x86_64_linux: "08561737ec95f19157ab475e50fd51f7552b679bbdabc71413ff055d54fa99f4"
   end
 
   depends_on "rust" => :build

@@ -14,7 +14,11 @@ jobs:
         # By name, as the bottles are for the system they're built on: brew
         # builds its own for Linux on Ubuntu 24.04's glibc, and a Mac gets none
         # built on a newer macOS than its own.
-        os: [ ubuntu-24.04, macos-26 ]
+        #
+        # A push only checks the syntax, which Linux is enough for. macOS
+        # runners are GitHub's scarcest, and none taking a push's job left main
+        # red with nothing wrong.
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-24.04", "macos-26"]' || '["ubuntu-24.04"]') }}
     runs-on: ${{ matrix.os }}
     permissions:
       actions: read
@@ -35,22 +39,7 @@ jobs:
           key: ${{ matrix.os }}-rubygems-${{ steps.set-up-homebrew.outputs.gems-hash }}
           restore-keys: ${{ matrix.os }}-rubygems-
 
-      - name: Set up Linux sandbox
-        if: runner.os == 'Linux'
-        run: |
-          sudo apt-get install -y bubblewrap
-          sudo sysctl -w kernel.unprivileged_userns_clone=1
-          sudo sysctl -w user.max_user_namespaces=28633
-          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
-
       - run: brew test-bot --only-cleanup-before
-
-      - name: Clean homebrew-core tap
-        run: |
-          if [ -d "$(brew --repository homebrew/core)" ]; then
-            git -C "$(brew --repository homebrew/core)" reset --hard
-            git -C "$(brew --repository homebrew/core)" clean -fd
-          fi
 
       - run: brew test-bot --only-setup
 

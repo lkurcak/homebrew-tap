@@ -11,7 +11,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ ubuntu-latest, macos-latest ]
+        # By name, as the bottles are for the system they're built on: brew
+        # builds its own for Linux on Ubuntu 24.04's glibc, and a Mac gets none
+        # built on a newer macOS than its own.
+        os: [ ubuntu-24.04, macos-26 ]
     runs-on: ${{ matrix.os }}
     permissions:
       actions: read

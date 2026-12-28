@@ -12,9 +12,9 @@ class Gud < Formula
   end
 
   bottle do
-    root_url "https://github.com/lkurcak/homebrew-tap/releases/download/gud-0.1.10"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "910acafa4a45de05fbd4ebf21a94f5a277e269fd052f45dff60ed88f927b4340"
-    sha256 cellar: :any,                 x86_64_linux: "2479bfd1dad1032755eefe1de477cc56555e909b277ec66b1d74384c71994763"
+    root_url "https://github.com/lkurcak/homebrew-tap/releases/download/gud-0.1.11"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "d5b4c821ca50341e3d1f04c380a7f6b5c4b51337c2cea1bd1eee43304def1623"
+    sha256 cellar: :any,                 x86_64_linux: "6358a61b5ce82937c355305f7ad24fff1ddaa556710d8abfa21728808f8170ea"
   end
 
   depends_on "rust" => :build

@@ -12,9 +12,9 @@ class TLang < Formula
   end
 
   bottle do
-    root_url "https://github.com/lkurcak/homebrew-tap/releases/download/t-lang-0.154.0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "77a7a7a12773f685db72ad7f5119c73390b9d2de6591139deb6ccb2afe14f9d7"
-    sha256                               x86_64_linux: "2f3ad58396582e494a77c2b4855e4cfe614f6a02bcf85147b93c1ea457ac9750"
+    root_url "https://github.com/lkurcak/homebrew-tap/releases/download/t-lang-0.154.1"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "900d56a80eb255252fe9999126bba7b2a2433ce359cda984c8bd27348933ee9f"
+    sha256                               x86_64_linux: "5891f82c86e9d92f290d244d81a9c5cded6060b5d06286555ecbaede38082a63"
   end
 
   depends_on "rust" => :build

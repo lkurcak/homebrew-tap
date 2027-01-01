@@ -1,8 +1,8 @@
 class Forge < Formula
   desc "Keep a GitHub account's repositories in line with one manifest"
   homepage "https://github.com/lkurcak/forge"
-  url "https://github.com/lkurcak/forge/archive/refs/tags/v0.25.0.tar.gz"
-  sha256 "eb65ab0191a2c4702afc972f5f023e6fea1153850bed478c03cec1acac13019d"
+  url "https://github.com/lkurcak/forge/archive/refs/tags/v0.26.0.tar.gz"
+  sha256 "6370f7f50f27a9c2418ddc6ac176af6a77545cc754ac553bb52fb4bdf7656c71"
   license any_of: ["MIT", "Apache-2.0"]
   head "https://github.com/lkurcak/forge.git", branch: "main"
 
